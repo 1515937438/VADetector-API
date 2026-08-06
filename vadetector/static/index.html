@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#090b14" />
+    <meta name="description" content="VADetector 视频异常检测控制台" />
+    <title>VADetector / Temporal Risk Console</title>
+    <link rel="stylesheet" href="/static/app.css" />
+  </head>
+  <body>
+    <div class="ambient ambient-a"></div>
+    <div class="ambient ambient-b"></div>
+
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="VADetector 首页">
+        <svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true">
+          <path d="M8 9h9l7 25L31 9h9L28 41h-8L8 9Z" />
+          <circle cx="36" cy="34" r="5" />
+        </svg>
+        <span>
+          <strong>VADetector</strong>
+          <small>Temporal Risk Console</small>
+        </span>
+      </a>
+      <div class="system-state" id="systemState">
+        <span class="state-dot"></span>
+        <span id="systemStateText">正在连接服务</span>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="eyebrow"><span>01</span> VIDEO INTELLIGENCE</div>
+        <h1>从每一段时间里，<br /><em>看见异常。</em></h1>
+        <p>
+          上传监控或场景视频，平台将完成 I3D 特征提取、时序风险评分与可视化渲染。
+          模型仅在首次任务时加载，处理进度与耗时全程可见。
+        </p>
+        <div class="hero-metrics">
+          <div><strong>16</strong><span>帧 / 时间片</span></div>
+          <div><strong>1024</strong><span>I3D 特征维度</span></div>
+          <div><strong id="deviceLabel">AUTO</strong><span>推理设备</span></div>
+        </div>
+      </section>
+
+      <section class="workspace-card">
+        <div class="section-heading">
+          <div>
+            <span class="section-index">01 / INPUT</span>
+            <h2>创建检测任务</h2>
+          </div>
+          <span class="format-note">MP4 · MOV · AVI · MKV · WEBM</span>
+        </div>
+
+        <label class="dropzone" id="dropzone" for="videoInput">
+          <input id="videoInput" type="file" accept="video/*,.mkv" hidden />
+          <div class="upload-glyph">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 16V4m0 0L7.5 8.5M12 4l4.5 4.5M5 14v4a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-4" />
+            </svg>
+          </div>
+          <div>
+            <strong id="dropTitle">拖放视频到这里</strong>
+            <span id="dropSubtitle">或点击选择本地文件</span>
+          </div>
+          <span class="choose-chip">SELECT FILE</span>
+        </label>
+
+        <div class="controls">
+          <label class="threshold-control">
+            <span>异常阈值 <output id="thresholdValue">0.50</output></span>
+            <input id="threshold" type="range" min="0" max="1" step="0.01" value="0.5" />
+            <span class="range-labels"><i>敏感</i><i>严格</i></span>
+          </label>
+          <label class="toggle-control">
+            <span>
+              <strong>生成标注视频</strong>
+              <small>在原视频上叠加风险仪表</small>
+            </span>
+            <input id="renderVideo" type="checkbox" checked />
+            <i class="toggle"></i>
+          </label>
+          <button class="primary-button" id="submitButton" disabled>
+            <span>开始检测</span><i>↗</i>
+          </button>
+        </div>
+      </section>
+
+      <section class="progress-card hidden" id="progressCard" aria-live="polite">
+        <div class="progress-topline">
+          <div>
+            <span class="section-index">02 / PROCESS</span>
+            <h2 id="progressTitle">正在初始化任务</h2>
+          </div>
+          <strong id="progressPercent">0%</strong>
+        </div>
+        <div class="progress-track"><i id="progressBar"></i></div>
+        <div class="pipeline-steps" id="pipelineSteps">
+          <span data-stage="initializing">加载模型</span>
+          <span data-stage="extracting">提取特征</span>
+          <span data-stage="scoring">时序评分</span>
+          <span data-stage="rendering">视频渲染</span>
+          <span data-stage="finalizing">生成报告</span>
+        </div>
+      </section>
+
+      <section class="results hidden" id="results">
+        <div class="section-heading result-heading">
+          <div>
+            <span class="section-index">03 / RESULT</span>
+            <h2>检测概览</h2>
+          </div>
+          <a class="download-button hidden" id="downloadButton" href="#" download>下载标注视频 ↓</a>
+        </div>
+
+        <div class="result-grid">
+          <article class="risk-card" id="riskCard">
+            <div class="risk-header"><span>PEAK RISK</span><i id="riskStatus">—</i></div>
+            <strong id="maxScore">0.000</strong>
+            <div class="risk-meter"><i id="riskMeter"></i><b id="thresholdMarker"></b></div>
+            <p>峰值出现在第 <b id="peakSegment">—</b> 个时间片</p>
+          </article>
+          <article class="metric-card">
+            <span>平均风险</span><strong id="meanScore">0.000</strong><small>全视频时间片均值</small>
+          </article>
+          <article class="metric-card">
+            <span>高风险占比</span><strong id="abnormalRatio">0%</strong><small>超过当前阈值</small>
+          </article>
+          <article class="metric-card">
+            <span>总耗时</span><strong id="totalTime">0.0s</strong><small id="segmentCount">0 个时间片</small>
+          </article>
+        </div>
+
+        <article class="timeline-card">
+          <div class="chart-heading">
+            <div><span>ANOMALY TIMELINE</span><h3>时间片风险曲线</h3></div>
+            <div class="legend"><i></i>风险分数 <b></b>检测阈值</div>
+          </div>
+          <div class="chart-wrap"><canvas id="scoreChart"></canvas></div>
+          <div class="chart-axis"><span>视频开始</span><span>视频结束</span></div>
+        </article>
+
+        <article class="video-card hidden" id="videoCard">
+          <div class="chart-heading">
+            <div><span>RENDERED OUTPUT</span><h3>可视化结果</h3></div>
+          </div>
+          <video id="resultVideo" controls playsinline></video>
+        </article>
+      </section>
+
+      <section class="error-card hidden" id="errorCard" role="alert">
+        <span>任务未完成</span>
+        <strong id="errorMessage">发生未知错误</strong>
+        <button id="retryButton">返回并重试</button>
+      </section>
+    </main>
+
+    <footer>
+      <span>VADetector Platform <b>v2</b></span>
+      <span>I3D · Dual-path temporal context · FastAPI</span>
+    </footer>
+
+    <script src="/static/app.js" defer></script>
+  </body>
+</html>

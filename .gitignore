@@ -1,8 +1,28 @@
 # Python
 __pycache__/
-*.pyc
-*.pyo
-*.pyd
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
 
+# Runtime artifacts
+.runtime/
+uploads/
+outputs/
+tmp/
+*.log
 
+# Datasets and generated checkpoints
 SHTech-i3d/
+ckpt/*.pt
+ckpt/*.pth
+ckpt/vadetector-*.pkl
+
+# Editors and operating systems
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db

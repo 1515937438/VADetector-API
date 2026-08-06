@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="420" viewBox="0 0 1280 420" role="img" aria-labelledby="title desc">
+  <title id="title">VADetector Platform</title>
+  <desc id="desc">Temporal video anomaly intelligence, from pixels to explainable risk timelines.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#090b14"/><stop offset="1" stop-color="#14182a"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#ff674d"/><stop offset="1" stop-color="#ffb36e"/>
+    </linearGradient>
+    <radialGradient id="glow"><stop stop-color="#ff674d" stop-opacity=".28"/><stop offset="1" stop-color="#ff674d" stop-opacity="0"/></radialGradient>
+    <pattern id="grid" width="42" height="42" patternUnits="userSpaceOnUse"><path d="M42 0H0V42" fill="none" stroke="#fff" stroke-opacity=".04"/></pattern>
+  </defs>
+  <rect width="1280" height="420" rx="30" fill="url(#bg)"/>
+  <rect width="1280" height="420" rx="30" fill="url(#grid)"/>
+  <circle cx="1110" cy="50" r="330" fill="url(#glow)"/>
+  <g transform="translate(76 72)">
+    <path d="M0 0h30l25 88L80 0h30L68 118H40L0 0Z" fill="none" stroke="#ff674d" stroke-width="6"/>
+    <circle cx="98" cy="96" r="15" fill="#ff674d"/>
+    <text x="0" y="176" fill="#f5f6fb" font-size="53" font-weight="700" font-family="Segoe UI,Arial,sans-serif" letter-spacing="-2">VADetector</text>
+    <text x="0" y="215" fill="#9399af" font-size="17" font-family="Segoe UI,Arial,sans-serif" letter-spacing="4">TEMPORAL RISK PLATFORM</text>
+    <text x="0" y="267" fill="#bec2d0" font-size="16" font-family="Segoe UI,Arial,sans-serif">Video → I3D features → dual-path context → risk timeline</text>
+  </g>
+  <g transform="translate(635 85)">
+    <rect width="560" height="250" rx="18" fill="#111522" stroke="#fff" stroke-opacity=".1"/>
+    <text x="28" y="38" fill="#777f98" font-size="11" font-family="Consolas,monospace" letter-spacing="2">ANOMALY TIMELINE / LIVE SIGNAL</text>
+    <g stroke="#fff" stroke-opacity=".06"><path d="M28 75H532M28 118H532M28 161H532M28 204H532"/><path d="M112 58V219M196 58V219M280 58V219M364 58V219M448 58V219"/></g>
+    <path d="M28 192 C70 188 88 183 112 184 S160 191 196 178 S235 143 264 164 S312 203 341 178 S378 81 407 93 S445 170 475 151 S506 112 532 126" fill="none" stroke="url(#accent)" stroke-width="4" stroke-linecap="round"/>
+    <path d="M28 192 C70 188 88 183 112 184 S160 191 196 178 S235 143 264 164 S312 203 341 178 S378 81 407 93 S445 170 475 151 S506 112 532 126 L532 219H28Z" fill="#ff674d" fill-opacity=".08"/>
+    <path d="M28 139H532" stroke="#fff" stroke-opacity=".55" stroke-dasharray="6 7"/>
+    <circle cx="407" cy="93" r="7" fill="#ff674d"/><circle cx="407" cy="93" r="15" fill="none" stroke="#ff674d" stroke-opacity=".35"/>
+  </g>
+  <text x="1190" y="387" text-anchor="end" fill="#626a84" font-size="11" font-family="Consolas,monospace">API · CONSOLE · CLI · TRAINING</text>
+</svg>
