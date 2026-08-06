@@ -1,7 +1,7 @@
 <div align="center">
   <img src="docs/assets/readme-hero.svg" alt="VADetector Platform" width="100%" />
   <br /><br />
-  <a href="https://github.com/1515937438/VADetector-API/actions"><img alt="CI" src="https://img.shields.io/github/actions/workflow/status/1515937438/VADetector-API/ci.yml?style=flat-square&label=tests&color=8ddd56" /></a>
+  <a href="https://github.com/1515937438/VADetector-API/actions"><img alt="CI" src="https://img.shields.io/github/actions/workflow/status/1515937438/VADetector-API/ci.yml?style=flat-square&label=ci&color=8ddd56" /></a>
   <img alt="Python 3.10+" src="https://img.shields.io/badge/Python-3.10+-3776AB?style=flat-square&logo=python&logoColor=white" />
   <img alt="PyTorch" src="https://img.shields.io/badge/PyTorch-2.x-EE4C2C?style=flat-square&logo=pytorch&logoColor=white" />
   <img alt="FastAPI" src="https://img.shields.io/badge/FastAPI-async_API-009688?style=flat-square&logo=fastapi&logoColor=white" />
@@ -14,6 +14,40 @@ I3D 特征提取、双路径时序上下文建模、异常分数平滑、结果�
 浏览器控制台、异步任务 API、兼容接口、特征直推接口、命令行工具与训练入口。
 
 > 当前预训练权重面向 **ShanghaiTech**。检测分数是模型风险信号，不应作为安防或人身决策的唯一依据。
+
+## 平台效果预览
+
+下面的素材由仓库当前 Web 控制台生成，已放在 `docs/assets/showcase/`，可以直接用于 GitHub README、项目介绍或答辩展示。示例数据用于说明界面和输出结构，实际分数以本地模型推理结果为准。
+
+<div align="center">
+  <img src="docs/assets/showcase/platform-demo.gif" alt="VADetector 平台使用流程演示" width="92%" />
+  <br />
+  <sub>从上传任务、处理进度到异常风险曲线的完整交互流程。</sub>
+</div>
+
+### 检测结果展示
+
+| 输出项 | 示例值 | 说明 |
+| --- | ---: | --- |
+| 峰值风险 | `0.910` | 当前视频中最高异常分数 |
+| 平均风险 | `0.332` | 全部时间片风险均值 |
+| 高风险占比 | `25.0%` | 超过阈值 `0.50` 的时间片比例 |
+| 峰值片段 | `12` | 风险最高的时间片位置 |
+| 总耗时 | `12.8s` | 示例任务的端到端处理耗时 |
+
+<div align="center">
+  <img src="docs/assets/showcase/detection-result.png" alt="检测结果面板和异常时间线" width="92%" />
+  <br />
+  <sub>结果页展示峰值风险、平均风险、高风险占比、处理耗时和异常时间线。</sub>
+</div>
+
+### 平台界面展示
+
+<div align="center">
+  <img src="docs/assets/showcase/platform-console.png" alt="VADetector Web 控制台界面" width="92%" />
+  <br />
+  <sub>响应式 Web 控制台支持拖拽上传、阈值调节、渲染开关、进度追踪、结果下载和曲线展示。</sub>
+</div>
 
 ## 为什么是 v2
 
