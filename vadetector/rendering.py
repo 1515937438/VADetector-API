@@ -14,6 +14,13 @@ def _score_color(score: float, threshold: float) -> tuple[int, int, int]:
     return (72, 104, 255) if score > threshold else (141, 221, 86)
 
 
+def frame_to_score_index(frame_index: int, total_frames: int, score_count: int) -> int:
+    if score_count <= 0:
+        raise ValueError("score_count must be positive")
+    total = max(total_frames, 1)
+    return min(int(frame_index * score_count / total), score_count - 1)
+
+
 def render_detection_video(
     source: str | Path,
     destination: str | Path,
@@ -56,7 +63,7 @@ def render_detection_video(
             ok, frame = capture.read()
             if not ok:
                 break
-            segment = min(frame_index // frames_per_segment, len(scores) - 1)
+            segment = frame_to_score_index(frame_index, total_frames, len(scores))
             score = float(scores[segment])
             color = _score_color(score, threshold)
             label = "ANOMALY" if score > threshold else "NORMAL"

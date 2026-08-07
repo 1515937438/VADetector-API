@@ -27,29 +27,31 @@ I3D 特征提取、双路径时序上下文建模、异常分数平滑、结果�
 
 ### 标注结果样式
 
-这段素材用于展示标注视频的 HUD 样式：事件出现前保持低分并显示 `NORMAL`，事件进入画面后风险分数升高，超过阈值后切换为 `ANOMALY`。它是可视化演示素材，不作为模型评测结论。
+这段素材来自仓库示例视频 `01_0014.mp4` 的真实推理输出。渲染器会把模型的时间片分数按视频总帧数对齐到原始画面，再叠加 HUD：当前片段风险分数、`NORMAL / ANOMALY` 状态、阈值标记、风险条和播放进度条。
 
 <div align="center">
   <img src="docs/assets/showcase/annotated-result.gif" alt="标注结果视频片段演示" width="92%" />
   <br />
-  <sub>标注结果 GIF：可见事件出现后风险分数升高，越过阈值时同步切换为 ANOMALY。</sub>
+  <sub>标注结果 GIF：由真实输出 MP4 抽帧生成，分数和状态来自同一次模型推理。</sub>
 </div>
 
 <div align="center">
   <img src="docs/assets/showcase/annotated-result-frame.png" alt="标注结果峰值帧" width="92%" />
   <br />
-  <sub>峰值帧截图：事件区域、风险条、异常标签和阈值位置保持一致。</sub>
+  <sub>峰值帧截图：底部 HUD 展示峰值风险、异常标签、阈值位置和视频进度。</sub>
 </div>
+
+完整标注视频也保存在仓库中：[annotated-result.mp4](docs/assets/showcase/annotated-result.mp4)。
 
 ### 检测结果数据示例
 
 | 输出项 | 示例值 | 说明 |
 | --- | ---: | --- |
-| 峰值风险 | `0.910` | 当前演示中最高异常分数 |
-| 平均风险 | `0.467` | 全部时间片风险均值 |
-| 高风险占比 | `41.7%` | 超过阈值 `0.50` 的时间片比例 |
-| 峰值片段 | `10 / 12` | 风险最高的时间片位置 |
-| 展示素材 | `GIF + PNG` | 可直接嵌入 README 展示 |
+| 峰值风险 | `0.999` | 示例视频中的最高异常分数 |
+| 平均风险 | `0.397` | 全部时间片风险均值 |
+| 高风险占比 | `25.0%` | 超过阈值 `0.50` 的时间片比例 |
+| 峰值片段 | `11 / 16` | 风险最高的时间片位置 |
+| 输出素材 | `MP4 + GIF + PNG` | MP4 为真实标注输出，GIF/PNG 从该 MP4 抽取 |
 
 <div align="center">
   <img src="docs/assets/showcase/detection-result.png" alt="检测结果面板和异常时间线" width="92%" />
