@@ -280,9 +280,7 @@ VADetector-API/
 
 ## 致谢与来源
 
-模型目标与预训练权重建立在
-[PEL4VAD](https://github.com/yujiangpu20/PEL4VAD) 的研究基础上；视频特征抽取使用
+视频特征抽取使用
 [video_features](https://github.com/v-iashin/video_features) 体系。v2 对工程架构、模型组织、服务接口、
 设备处理、渲染、前端和测试做了独立重写。详细说明见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。
 
-若在论文中使用相应方法或权重，请引用上游论文，并在发布或商用前核对第三方代码与权重条款。
